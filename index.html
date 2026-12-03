@@ -137,10 +137,10 @@ tbl('#tf',['Fitur','Deskripsi','Pengguna'],[
 ['F10 Laporan &amp; Dampak','Penjualan, rating, kg &amp; rupiah terselamatkan','Merchant, Admin']]);
 tbl('#tr',['Entitas','Kardinalitas','Entitas'],[['roles','1:N','users'],['users','1:N','merchants'],['merchant_categories','1:N','merchants'],['cities','1:N','merchants'],['merchants','1:N','blindbox_offers'],['blindbox_offers','M:N (offer_categories)','food_categories'],['users','1:N','orders'],['orders','M:N (order_items)','blindbox_offers'],['orders','1:1','payments'],['payment_methods','1:N','payments'],['orders','1:1','pickups'],['orders','1:1','reviews']]);
 const N=[['UNF','Satu “formulir pesanan” memuat semua data dengan kelompok berulang (blindbox per pesanan dan kategori makanan per blindbox). Data customer dan merchant terduplikasi.',''],
-['1NF','Kelompok berulang dipecah menjadi baris sendiri. Key menjadi composite (order_id, offer_id, food_category_id).','assets/erd-1nf.png'],
-['2NF','Dependensi parsial dihapus sehingga terbentuk 5 relasi (pesanan, blindbox, kategori makanan, item pesanan, dan relasinya).','assets/erd-2nf.png'],
-['3NF','Dependensi transitif dihapus: users, roles, merchants, cities, merchant_categories, payment_methods, payments, pickups, reviews dipisah. Total pesanan tidak disimpan karena dihitung dari order_items.','assets/erd-3nf.png'],
-['BCNF','Semua determinan adalah candidate key (termasuk email, city_name, pickup_code, dan order_id di payments/pickups/reviews). Tidak perlu dipecah lagi; ERD sama dengan 3NF.','assets/erd-3nf.png']];
+['1NF','Kelompok berulang dipecah menjadi baris sendiri. Key menjadi composite (order_id, offer_id, food_category_id).','erd-1nf.png'],
+['2NF','Dependensi parsial dihapus sehingga terbentuk 5 relasi (pesanan, blindbox, kategori makanan, item pesanan, dan relasinya).','erd-2nf.png'],
+['3NF','Dependensi transitif dihapus: users, roles, merchants, cities, merchant_categories, payment_methods, payments, pickups, reviews dipisah. Total pesanan tidak disimpan karena dihitung dari order_items.','erd-3nf.png'],
+['BCNF','Semua determinan adalah candidate key (termasuk email, city_name, pickup_code, dan order_id di payments/pickups/reviews). Tidak perlu dipecah lagi; ERD sama dengan 3NF.','erd-3nf.png']];
 $('#nt').innerHTML=N.map((n,i)=>`<button data-i="${i}">${n[0]}</button>`).join('');
 function nt(i){document.querySelectorAll('#nt button').forEach((b,j)=>b.classList.toggle('on',i==j));$('#nb').innerHTML=`<p style="margin-top:0">${N[i][1]}</p>`+(N[i][2]?`<a href="${N[i][2]}" target="_blank"><img src="${N[i][2]}" alt="ERD ${N[i][0]}" loading="lazy"></a>`:'')}
 $('#nt').onclick=e=>e.target.dataset.i&&nt(+e.target.dataset.i);nt(4);
