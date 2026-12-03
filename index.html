@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AkuLapar – Database Manajemen Food Waste</title>
+<meta name="description" content="Marketplace blindbox makanan sisa. AOL Project COMP6852004 Database Technology, BINUS @Malang.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥡</text></svg>">
+<style>
+:root{--bg:#fbfaf6;--card:#fff;--ink:#1d2a22;--mut:#5d6b62;--br:#e4e2d8;--g:#2f7d4f;--g2:#e3f2e8;--o:#e8833a;--code:#f2f1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#121a15;--card:#1a251e;--ink:#eaf1ec;--mut:#9fb0a5;--br:#2b3a30;--g:#5fc387;--g2:#1f3327;--o:#f09a57;--code:#0f1612}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--g)}.w{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--br)}
+nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px 20px}
+nav b{margin-right:auto;white-space:nowrap}nav a{padding:4px 10px;border-radius:99px;text-decoration:none;color:var(--mut);font-size:14px;white-space:nowrap}nav a:hover{background:var(--g2);color:var(--g)}
+.hero{padding:64px 0 40px}.hero small{color:var(--g);font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.2em 0}h1 span{color:var(--g)}
+h2{font-size:1.7rem;margin:0 0 .3em}section{padding:44px 0;border-top:1px solid var(--br)}
+.lead{font-size:1.1rem;color:var(--mut);max-width:680px}
+.btn{display:inline-block;background:var(--g);color:var(--bg);padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.c{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:16px}
+.c h3{margin:0 0 4px;font-size:1rem}.c p{margin:0;color:var(--mut);font-size:.92rem}
+.st{font-size:2rem;font-weight:800;color:var(--g)}.st small{display:block;font-size:.85rem;font-weight:400;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{border:1px solid var(--br);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem}
+.tabs button.on{background:var(--g);color:var(--bg);border-color:var(--g)}
+img{max-width:100%;border-radius:12px;border:1px solid var(--br);background:#fff}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--br);vertical-align:top}th{color:var(--mut);font-weight:600}
+code,pre{background:var(--code);border-radius:8px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}code{padding:1px 6px}pre{padding:14px;overflow-x:auto}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:6px;padding:0 8px;font-size:.78rem;font-weight:600}.tag.x{background:#fde7d6;color:#b65a14}
+.f{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}.f label{font-size:.8rem;color:var(--mut);display:grid;gap:2px}
+select,input{padding:7px 9px;border:1px solid var(--br);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+#log{min-height:44px;white-space:pre-wrap}.ok{color:var(--g)}.er{color:#d64545}
+footer{padding:30px 0 60px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--br)}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>🥡 AkuLapar</b><a href="#tentang">Tentang</a><a href="#fitur">Fitur</a><a href="#erd">Model Data</a><a href="#tabel">Tabel</a><a href="#sql">View &amp; SP</a><a href="#demo">Demo</a><a href="#unduh">Unduh</a></div></nav>
+
+<header class="hero"><div class="w">
+<small>COMP6852004 · DATABASE TECHNOLOGY · AOL PROJECT</small>
+<h1>Selamatkan makanan sisa, <span>jadi blindbox hemat.</span></h1>
+<p class="lead">AkuLapar adalah rancangan database untuk marketplace tempat restoran, toko roti, kafe, dan minimarket menjual makanan sisa yang masih layak dalam bentuk blindbox murah.</p>
+<p><a class="btn" href="#demo">Coba demo</a> <a class="btn o" href="akulapar_db.sql" download>Unduh SQL</a></p>
+<div class="grid" style="margin-top:28px">
+<div class="c"><div class="st">24<small>box terselamatkan</small></div></div>
+<div class="c"><div class="st">16,3 kg<small>makanan tidak terbuang</small></div></div>
+<div class="c"><div class="st">Rp400.000<small>pendapatan merchant diselamatkan</small></div></div>
+<div class="c"><div class="st">69–76%<small>diskon pada data contoh</small></div></div></div>
+<p style="color:var(--mut);font-size:.85rem">Seluruh angka berasal dari data dummy.</p>
+</div></header>
+
+<section id="tentang"><div class="w">
+<h2>Latar belakang &amp; tujuan</h2>
+<div class="grid">
+<div class="c"><h3>Masalah</h3><p>Indonesia menghasilkan sekitar 23–48 juta ton food loss and waste per tahun (2000–2019), dengan kerugian Rp213–551 triliun per tahun atau sekitar 4–5% PDB (Bappenas, 2021). Usaha makanan belum punya cara sederhana untuk menjual sisa stok sebelum dibuang.</p></div>
+<div class="c"><h3>Solusi</h3><p>Database relasional yang melacak stok, jam pengambilan, pesanan, pembayaran, kode pickup, ulasan, dan dampak makanan yang terselamatkan.</p></div>
+<div class="c"><h3>Dalam lingkup</h3><p>User &amp; role, verifikasi merchant, blindbox, pemesanan, pembayaran, pickup, refund, ulasan, laporan.</p></div>
+<div class="c"><h3>Di luar lingkup</h3><p>Payment gateway asli, kurir, notifikasi push, peta/GPS, cek sertifikasi pangan, merchant multi-cabang.</p></div></div>
+<h3 style="margin-top:28px">Pengguna</h3>
+<div class="grid">
+<div class="c"><h3>🛠️ Admin</h3><p>Memverifikasi merchant, mengelola data master, memantau transaksi dan dampak.</p></div>
+<div class="c"><h3>🏪 Merchant</h3><p>Memposting blindbox, mengonfirmasi pickup, melihat laporan penjualan.</p></div>
+<div class="c"><h3>🎒 Customer</h3><p>Mencari blindbox, memesan, mengambil dengan kode pickup, memberi ulasan.</p></div></div>
+</div></section>
+
+<section id="fitur"><div class="w"><h2>Fungsionalitas</h2><div class="sc"><table id="tf"></table></div></div></section>
+
+<section id="erd"><div class="w">
+<h2>Model database</h2>
+<p class="lead">Normalisasi dari UNF sampai BCNF menghasilkan 14 relasi. Klik tahap untuk melihat penjelasan dan ERD-nya.</p>
+<div class="tabs" id="nt"></div>
+<div class="c" id="nb"></div>
+<h3>Relasi antar entitas</h3>
+<div class="sc"><table id="tr"></table></div>
+</div></section>
+
+<section id="tabel"><div class="w"><h2>14 tabel</h2><div class="grid" id="tb"></div></div></section>
+
+<section id="sql"><div class="w">
+<h2>View &amp; stored procedure</h2>
+<h3>5 View</h3><div class="sc"><table id="tv"></table></div>
+<h3 style="margin-top:24px">Stored procedure</h3><div class="sc"><table id="ts"></table></div>
+<h3 style="margin-top:24px">Contoh pemanggilan</h3>
+<pre>SELECT * FROM v_available_offers;
+CALL sp_search_offers(1, NULL);        -- semua blindbox di Kota Malang
+CALL sp_place_order(17, 4, 2, 1);      -- customer 17 beli 2 box #4 via QRIS
+CALL sp_confirm_pickup('AKL-00003');
+CALL sp_cancel_order(6);
+CALL sp_merchant_sales_report(1, '2026-11-01', '2026-11-30');</pre>
+<p style="color:var(--mut)">Kode lengkap ada di <a href="akulapar_db.sql">akulapar_db.sql</a> (MySQL 8.x / MariaDB 10.5+).</p>
+</div></section>
+
+<section id="demo"><div class="w">
+<h2>Demo interaktif</h2>
+<p class="lead">Simulasi di browser yang meniru logika <code>sp_search_offers</code>, <code>sp_place_order</code>, <code>sp_confirm_pickup</code>, dan <code>sp_cancel_order</code> memakai data dummy. Bukan koneksi ke database sungguhan.</p>
+<h3>1. Cari &amp; pesan (customer)</h3>
+<div class="f">
+<label>Kota<select id="fc"></select></label><label>Kategori makanan<select id="fk"></select></label>
+<label>Customer<select id="cu"></select></label><label>Pembayaran<select id="pm"></select></label></div>
+<div class="sc"><table id="to"></table></div>
+<h3 style="margin-top:24px">2. Pesanan &amp; pickup (merchant)</h3>
+<div class="f"><label>Kode pickup<input id="pc" placeholder="AKL-00003" size="12"></label><button class="btn" id="cf">Konfirmasi pickup</button></div>
+<div class="sc"><table id="tp"></table></div>
+<h3 style="margin-top:24px">3. Dampak (v_food_saved_impact)</h3>
+<div class="grid" id="im"></div>
+<h3 style="margin-top:24px">Log SQL</h3><pre id="log">Belum ada aksi.</pre>
+</div></section>
+
+<section id="unduh"><div class="w">
+<h2>Cara menjalankan database</h2>
+<pre>mysql -u root -p &lt; akulapar_db.sql
+mysql -u root -p akulapar
+mysql&gt; SELECT * FROM v_food_saved_impact;</pre>
+<p>Akun dummy: <code>admin@akulapar.id</code> / <code>Password123</code> (di-hash SHA-256).</p>
+<p><a class="btn" href="akulapar_db.sql" download>⬇ akulapar_db.sql</a></p>
+</div></section>
+
+<footer><div class="w"><b>Anggota kelompok</b> · Salsabila Nur Aulia (2902722033) · Ni Putu Nuri Keisyarani (2902729052) · Nasyatra Athalliya Zakdyfa (2902569076)<br>Computer Science, BINUS @Malang</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const tbl=(el,h,rows)=>$(el).innerHTML='<tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+tbl('#tf',['Fitur','Deskripsi','Pengguna'],[
+['F1 Registrasi &amp; Login','Daftar dengan role, login e-mail + password','Semua'],
+['F2 Profil Merchant','Daftar/ubah usaha; admin verifikasi','Merchant, Admin'],
+['F3 Data Master','Role, kota, kategori, metode bayar','Admin'],
+['F4 Pengelolaan Blindbox','Posting, ubah, batalkan blindbox','Merchant'],
+['F5 Pencarian Blindbox','Filter kota &amp; kategori, hanya yang ada stok','Customer'],
+['F6 Pemesanan &amp; Pembayaran','Kurangi stok, catat bayar, buat kode pickup','Customer'],
+['F7 Konfirmasi Pengambilan','Validasi kode pickup','Merchant'],
+['F8 Pembatalan &amp; Refund','Stok kembali, pembayaran refunded','Customer'],
+['F9 Ulasan &amp; Rating','Rating 1–5 untuk pesanan yang diambil','Customer'],
+['F10 Laporan &amp; Dampak','Penjualan, rating, kg &amp; rupiah terselamatkan','Merchant, Admin']]);
+tbl('#tr',['Entitas','Kardinalitas','Entitas'],[['roles','1:N','users'],['users','1:N','merchants'],['merchant_categories','1:N','merchants'],['cities','1:N','merchants'],['merchants','1:N','blindbox_offers'],['blindbox_offers','M:N (offer_categories)','food_categories'],['users','1:N','orders'],['orders','M:N (order_items)','blindbox_offers'],['orders','1:1','payments'],['payment_methods','1:N','payments'],['orders','1:1','pickups'],['orders','1:1','reviews']]);
+const N=[['UNF','Satu “formulir pesanan” memuat semua data dengan kelompok berulang (blindbox per pesanan dan kategori makanan per blindbox). Data customer dan merchant terduplikasi.',''],
+['1NF','Kelompok berulang dipecah menjadi baris sendiri. Key menjadi composite (order_id, offer_id, food_category_id).','assets/erd-1nf.png'],
+['2NF','Dependensi parsial dihapus sehingga terbentuk 5 relasi (pesanan, blindbox, kategori makanan, item pesanan, dan relasinya).','assets/erd-2nf.png'],
+['3NF','Dependensi transitif dihapus: users, roles, merchants, cities, merchant_categories, payment_methods, payments, pickups, reviews dipisah. Total pesanan tidak disimpan karena dihitung dari order_items.','assets/erd-3nf.png'],
+['BCNF','Semua determinan adalah candidate key (termasuk email, city_name, pickup_code, dan order_id di payments/pickups/reviews). Tidak perlu dipecah lagi; ERD sama dengan 3NF.','assets/erd-3nf.png']];
+$('#nt').innerHTML=N.map((n,i)=>`<button data-i="${i}">${n[0]}</button>`).join('');
+function nt(i){document.querySelectorAll('#nt button').forEach((b,j)=>b.classList.toggle('on',i==j));$('#nb').innerHTML=`<p style="margin-top:0">${N[i][1]}</p>`+(N[i][2]?`<a href="${N[i][2]}" target="_blank"><img src="${N[i][2]}" alt="ERD ${N[i][0]}" loading="lazy"></a>`:'')}
+$('#nt').onclick=e=>e.target.dataset.i&&nt(+e.target.dataset.i);nt(4);
+$('#tb').innerHTML=[['roles','Jenis pengguna: admin, merchant, customer'],['users','Semua pengguna, tiap user punya satu role'],['cities','Kota/kabupaten lokasi merchant'],['merchant_categories','Bakery, Warung, Cafe, Restoran, Minimarket'],['merchants','Usaha makanan milik seorang user'],['food_categories','Roti &amp; Kue, Nasi &amp; Lauk, Minuman, dst.'],['blindbox_offers','Mystery box beserta harga, stok, jam ambil'],['offer_categories','Penghubung blindbox ↔ kategori (M:N)'],['payment_methods','QRIS, GoPay, OVO, Transfer Bank, ShopeePay'],['orders','Pembelian oleh customer'],['order_items','Penghubung pesanan ↔ blindbox + harga saat beli'],['payments','Satu pembayaran per pesanan'],['pickups','Kode pickup AKL-nnnnn'],['reviews','Rating 1–5 dan komentar']].map(t=>`<div class="c"><h3><code>${t[0]}</code></h3><p>${t[1]}</p></div>`).join('');
+tbl('#tv',['View','Fungsi','Fitur'],[['v_available_offers','Blindbox aktif &amp; ada stok, lengkap dengan % diskon dan kategori','F5'],['v_customer_order_history','Riwayat pesanan customer lengkap','F6'],['v_merchant_sales_summary','Jumlah pesanan, box terjual, pendapatan per merchant','F10'],['v_food_saved_impact','Box, kg, nilai asli, dan pendapatan yang terselamatkan','F10'],['v_merchant_ratings','Jumlah ulasan dan rata-rata rating merchant','F9, F10']].map(r=>['<code>'+r[0]+'</code>',r[1],r[2]]));
+tbl('#ts',['Prosedur','Parameter','Fungsi'],[['sp_search_offers','p_city_id, p_food_category_id','Cari blindbox aktif per kota (+ kategori)'],['sp_place_order','p_customer_id, p_offer_id, p_quantity, p_payment_method_id','Satu transaksi: kunci baris, cek stok, buat order/item/payment/pickup, kurangi stok'],['sp_confirm_pickup','p_pickup_code','Pickup → completed, order → picked_up'],['sp_cancel_order','p_order_id','Kembalikan stok, refund, hapus pickup'],['sp_merchant_sales_report','p_merchant_id, p_start_date, p_end_date','Laporan penjualan merchant per periode']].map(r=>['<code>'+r[0]+'</code>',r[1],r[2]]));
+
+/* ---------- DEMO ---------- */
+const CT={1:'Kota Malang',2:'Kota Batu'},FC={1:'Roti & Kue',2:'Nasi & Lauk',3:'Minuman',4:'Camilan',5:'Makanan Jepang',6:'Western'};
+const PM={1:'QRIS',2:'GoPay',3:'OVO',4:'Transfer Bank',5:'ShopeePay'};
+const CU={17:'Maya Anggraini',8:'Rizky Pratama',9:'Anisa Putri',16:'Fajar Nugroho'};
+let O=[[1,'Roti Bahagia Bakery',1,'Blindbox Roti Sore',60000,15000,.8,2,'25 Nov 18:00–20:00',[1]],[2,'Roti Bahagia Bakery',1,'Blindbox Pastry Lembut',75000,20000,.7,0,'25 Nov 16:00–17:30',[1]],[3,'Warung Nasi Bu Rini',1,'Blindbox Nasi Hemat',45000,12000,.6,3,'25 Nov 20:00–21:30',[2]],[4,'Kopi & Kue Senja',1,'Blindbox Kue & Kopi',70000,22000,.5,6,'25 Nov 19:00–21:00',[1,3]],[5,'Sakura Bento',1,'Blindbox Bento Malam',90000,25000,.7,2,'25 Nov 20:30–21:30',[5]],[6,'Minimarket Segar Jaya',2,'Blindbox Snack Mix',50000,12000,.9,10,'26 Nov 19:00–21:00',[4,1]],[7,'Dapur Batu Resto',2,'Blindbox Western',85000,24000,.8,5,'26 Nov 20:00–21:30',[6]]];
+let R=[[3,'Dimas Saputra',1,1,1,'waiting'],[6,'Fitri Handayani',3,1,5,'waiting'],[7,'Rizky Pratama',3,2,1,'waiting'],[8,'Yoga Permana',5,1,2,'waiting'],[9,'Nadia Kusuma',5,2,4,'waiting']].map(r=>({id:r[0],cu:r[1],of:r[2],q:r[3],pm:r[4],st:r[5]}));
+let nextId=17;const BASE={b:17,kg:11.6,rev:274000};
+const code=id=>'AKL-'+String(id).padStart(5,'0'),of=id=>O.find(o=>o[0]==id);
+const log=(t,ok=1)=>$('#log').innerHTML=`<span class="${ok?'ok':'er'}">${t}</span>`;
+const fill=(el,m,all)=>$(el).innerHTML=(all?`<option value="">${all}</option>`:'')+Object.entries(m).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+fill('#fc',CT);fill('#fk',FC,'Semua kategori');fill('#cu',CU);fill('#pm',PM);
+function draw(){
+ const c=+$('#fc').value,k=+$('#fk').value;
+ const rows=O.filter(o=>o[2]==c&&o[7]>0&&(!k||o[9].includes(k)));
+ tbl('#to',['Merchant','Blindbox','Harga','Diskon','Stok','Ambil','Kategori','Beli'],rows.length?rows.map(o=>[o[1],o[3],`<s style="color:var(--mut)">${rp(o[4])}</s> <b>${rp(o[5])}</b>`,`<span class="tag">${Math.round((1-o[5]/o[4])*100)}%</span>`,o[7],o[8],o[9].map(i=>FC[i]).join(', '),`<input type="number" id="q${o[0]}" value="1" min="1" style="width:56px"> <button class="btn" onclick="order(${o[0]})">Pesan</button>`]):[['Tidak ada blindbox tersedia','','','','','','','']]);
+ tbl('#tp',['Order','Customer','Blindbox','Qty','Total','Status','Kode',''],R.map(r=>[r.id,r.cu,of(r.of)[3],r.q,rp(of(r.of)[5]*r.q),`<span class="tag ${r.st=='cancelled'?'x':''}">${r.st}</span>`,r.st=='cancelled'?'–':code(r.id),r.st=='waiting'?`<button class="btn o" onclick="cancel(${r.id})">Batalkan</button>`:'']));
+ let b=BASE.b,kg=BASE.kg,rev=BASE.rev;R.filter(r=>r.st!='cancelled').forEach(r=>{const o=of(r.of);b+=r.q;kg+=r.q*o[6];rev+=r.q*o[5]});
+ $('#im').innerHTML=[[b,'box terselamatkan'],[kg.toFixed(1).replace('.',',')+' kg','makanan'],[rp(rev),'pendapatan']].map(x=>`<div class="c"><div class="st">${x[0]}<small>${x[1]}</small></div></div>`).join('');
+}
+function order(id){const o=of(id),q=+$('#q'+id).value,cu=+$('#cu').value,pm=+$('#pm').value;
+ if(q<=0||q>o[7])return log(`CALL sp_place_order(${cu}, ${id}, ${q}, ${pm});\nERROR 1644 (45000): Stok blindbox tidak mencukupi`,0);
+ o[7]-=q;const oid=nextId++;R.push({id:oid,cu:CU[cu],of:id,q,pm,st:'waiting'});
+ log(`CALL sp_place_order(${cu}, ${id}, ${q}, ${pm});\n→ order_id=${oid}, pickup_code=${code(oid)}, total_paid=${o[5]*q}${o[7]?'':'\n→ stok 0, offer_status = sold_out'}`);draw()}
+function cancel(id){const r=R.find(x=>x.id==id);of(r.of)[7]+=r.q;r.st='cancelled';log(`CALL sp_cancel_order(${id});\n→ Pesanan dibatalkan, stok dikembalikan (payment_status = refunded)`);draw()}
+$('#cf').onclick=()=>{const c=$('#pc').value.trim().toUpperCase(),r=R.find(x=>code(x.id)==c&&x.st!='cancelled');
+ if(!r)return log(`CALL sp_confirm_pickup('${c}');\nERROR 1644 (45000): Kode pickup tidak ditemukan`,0);
+ if(r.st!='waiting')return log(`CALL sp_confirm_pickup('${c}');\nERROR 1644 (45000): Pesanan sudah diambil atau tidak berlaku`,0);
+ r.st='picked_up';log(`CALL sp_confirm_pickup('${c}');\n→ Pickup berhasil dikonfirmasi (order_id=${r.id})`);draw()};
+['#fc','#fk'].forEach(s=>$(s).onchange=draw);draw();
+</script>
+</body>
+</html>
